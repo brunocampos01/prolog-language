@@ -68,8 +68,7 @@ replace(Find, Replace), [C] -->
         [C],
         replace(Find, Replace).
 
-substitute(Find, Replace, Request, Result):-
-        phrase(replace(Find, Replace), Request, Result).    
+substitute(Find, Replace, Request, Result) :- phrase(replace(Find, Replace), Request, Result).    
 
 remove([],_,[]) :- !. 
 remove([X|T],X,L1) :- !, remove(T,X,L1).         

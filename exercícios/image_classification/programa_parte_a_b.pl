@@ -57,6 +57,10 @@ commit :-
     telling(Screen),
     tell(Stream),
     listing(xy),
+    listing(list),
+    listing(xylast),
+    listing(ang),
+    listing(idlast),
     tell(Screen),
     close(Stream).
 
@@ -71,6 +75,8 @@ menu :-
     write('undo.        -> Remove o deslocamento inserido mais recentemente'), nl,
     write('commit.      -> Grava alteracoes de todos dos desenhos no banco de dados').
 
+%%questao 2: implemente as funcionalidades do menu
+
 
 %– searchFirst(Id,N). → Lista ponto inicial e N − 1 deslocamentos iniciais de Id
 searchFirst(Id, N) :-
@@ -81,7 +87,6 @@ searchFirst(Id, N) :-
     write(' '),
     false.
 
-%%questao 2
 %– searchLast(Id,N). → Lista os N ultimos deslocamentos de ´ Id
 searchLast(Id, N) :-
     findall(V, (xy(Id, X, Y), append([Id], [X], L), append(L, [Y], V)), All),
@@ -295,5 +300,3 @@ tartaruga :-
     new(Id, 500, 500),
     retractall(xylast(_, _)),
     asserta(xylast(500, 500)).
-
-
