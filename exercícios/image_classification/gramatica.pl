@@ -5,9 +5,9 @@ William Muller (14101401)
    Programacao Logica - Prof. Alexandre G. Silva - UFSC
      Versao inicio      : 15out2015
      Adicao de repeticao: 12out2016
-   
+
    Gramatica para implementacao de um subconjunto de comandos da Linguagem LOGO
-   
+
    Area de teste:
      - https://turtleacademy.com/playground/pt
 
@@ -35,13 +35,13 @@ William Muller (14101401)
 
 programa --> [].
 programa --> comando, programa.
-programa(N) --> { atom_number(N, X), between(1,X,_) },  comando, programa,  { false }.
 
 comando --> [pf], [N],  { atom_number(N, X), parafrente(X) }.
 comando --> [pt], [N],  { atom_number(N, X), paratras(X) }.
 comando --> [gd], [G],  { atom_number(G, X), giradireita(X) }.
 comando --> [ge], [G],  { atom_number(G, X), giraesquerda(X) }.
-comando --> [repita], [N], bloco_inicio, programa(N), bloco_fim.
+comando --> [repita], [N], bloco_inicio, bloco(Corpo), bloco_fim,
+    { atom_number(N, X), forall(between(1, X, _), phrase(programa, Corpo)) }.
 comando --> [un],  { usenada }.
 comando --> [ul],  { uselapis }.
 comando --> [tartaruga],  { tartaruga }.
@@ -53,43 +53,32 @@ comando --> [tartaruga],  { tartaruga }.
 bloco_inicio --> ['['].
 bloco_fim --> [']'].
 
-
-%---------------------------------------------------
-
-
-eos([], []).
-
-replace(_, _) --> call(eos), !.
-replace(Find, Replace), Replace -->
-        Find,
-        !,
-        replace(Find, Replace).
-replace(Find, Replace), [C] -->
-        [C],
-        replace(Find, Replace).
-
-substitute(Find, Replace, Request, Result) :- phrase(replace(Find, Replace), Request, Result).    
-
-remove([],_,[]) :- !. 
-remove([X|T],X,L1) :- !, remove(T,X,L1).         
-remove([H|T],X,[H|L1]) :- remove(T,X,L1).
+% bloco(Tokens): tokens do corpo de um 'repita', incluindo blocos aninhados
+bloco([T|Ts]) --> [T], { T \== '[', T \== ']' }, bloco(Ts).
+bloco(Ts) --> ['['], bloco(Dentro), [']'], bloco(Resto),
+    { append(['['|Dentro], [']'|Resto], Ts) }.
+bloco([]) --> [].
 
 
 %---------------------------------------------------
 
 
+% cmd(Comando): executa um programa LOGO dado como string, atomo ou lista de codigos
 cmd(Comando) :-
-    substitute("[", " [ ", Comando, R1),
-    atom_codes(_, R1),
-    substitute("]", " ] ", R1, R2),
-    atom_codes(A2, R2),
-    atomic_list_concat(L1, ' ', A2),
-    remove(L1, '', Cmd),
-    programa(Cmd, []).
+    tokens(Comando, Tokens),
+    phrase(programa, Tokens).
+
+% tokens(Texto, Tokens): separa o texto em atomos, isolando '[' e ']'
+tokens(Texto, Tokens) :-
+    text_to_string(Texto, S0),
+    atomic_list_concat(P1, '[', S0), atomic_list_concat(P1, ' [ ', S1),
+    atomic_list_concat(P2, ']', S1), atomic_list_concat(P2, ' ] ', S2),
+    split_string(S2, " \t\r\n", " \t\r\n", Partes),
+    exclude(==(""), Partes, Validas),
+    maplist(atom_string, Tokens, Validas).
 
 
 %---------------------------------------------------
 % Referencias:
 % http://www.pathwayslms.com/swipltuts/dcg/
 % https://en.wikibooks.org/wiki/Prolog/Definite_Clause_Grammars
-% http://stackoverflow.com/questions/6392725/using-a-prolog-dcg-to-find-replace-code-review

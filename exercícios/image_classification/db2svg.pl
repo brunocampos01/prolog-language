@@ -16,8 +16,7 @@ svgheader :-
      height="1000.0"
      viewBox="0 0 1000.0 1000.0" >').
 
-svgpath([], _).
-svgpath(_, []).
+svgpath([], []).
 svgpath([X|Lx], [Y|Ly]) :-
     write(X), write(','), write(Y), write(' '),
     svgpath(Lx, Ly).

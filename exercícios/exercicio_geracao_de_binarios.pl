@@ -1,10 +1,15 @@
-% dı́gitos binários(FATOS)  
-    dı́gito(0).
-    dı́gito(1).
+% Gera todos os numeros binarios de 3 digitos.
 
-% restriçoes para a soluçao(INFERENCIAS)
-binário(N) :-
-    N = (A,B,C),
-    dı́gito(A),
-    dı́gito(B),
-    dı́gito(C).
+% digitos binarios (FATOS):
+digito(0).
+digito(1).
+
+% restricoes para a solucao (INFERENCIAS):
+binario(N) :-
+    N = (A, B, C),
+    digito(A),
+    digito(B),
+    digito(C).
+
+% TESTE:
+% ?- binario(N).

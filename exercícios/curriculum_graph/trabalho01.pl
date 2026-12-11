@@ -10,15 +10,15 @@ fase(arq5622, 2).
 fase(arq5633, 2).
 fase(arq5640, 2).
 fase(arq5642, 2).
-fase(arq5631, 2).
-fase(arq5612, 2).
+fase(ecv5131, 2).
+fase(egr5612, 2).
 
 fase(arq5614, 3).
 fase(arq5634, 3).
 fase(arq5654, 3).
 fase(arq5661, 3).
-fase(arq5645, 3).
-fase(arq5607, 3).
+fase(ecv5645, 3).
+fase(egr5607, 3).
 
 fase(arq5602, 4).
 fase(arq5623, 4).
@@ -106,18 +106,18 @@ nome(arq5622, 'Historia da Arte, Arquitetura e Urbanismo II').
 nome(arq5633, 'Projeto Arquitetônico e Paisagismo I').
 nome(arq5640, 'Introdução a Análise de Estruturas').
 nome(arq5642, 'Experimentação II').
-nome(arq5631, 'Topografia Aplicada').
-nome(arq5612, 'Oficina de Desenho 2').
+nome(ecv5131, 'Topografia Aplicada').
+nome(egr5612, 'Oficina de Desenho II').
 
 nome(arq5614, 'Teoria Urbana I').
 nome(arq5634, 'Projeto Arquitetônico e Programação Visual II').
 nome(arq5654, 'Introdução a Física do Ambiente Construído').
 nome(arq5661, 'Tecnologia da Edificação I').
-nome(arq5645, 'Resistência dos Sólidos').
-nome(arq5607, 'Introdução ao CAAD').
+nome(ecv5645, 'Resistência dos Sólidos').
+nome(egr5607, 'Introdução ao CAAD').
 
 nome(arq5602, 'Urbanismo I').
-nome(arq5623, 'História da Arte, Arquitetura e Urbanismo II').
+nome(arq5623, 'História da Arte, Arquitetura e Urbanismo III').
 nome(arq5635, 'Projeto Arquitetônico III').
 nome(arq5655, 'Conforto Ambiental - Térmico').
 nome(arq5662, 'Tecnologia da Edificação II').
@@ -168,7 +168,7 @@ estagio(arq5668,7).
 nomecompleto(D,N) :- nome(D,N).
 
 %questao2
-precomum(D1, D2, PR) :- requisito(D1, PR), requisito(D2, PR).
+precomum(D1, D2, PR) :- requisito(D1, PR), requisito(D2, PR), D1 \== D2.
 
 %questao3
 prepre(D, PR) :- requisito(D, PRD), requisito(PRD, PR).
@@ -182,10 +182,10 @@ arq5633 é pré de arq5634
 saopre(F, PR) :- requisito(D, PR), fase(D, F).
 
 %questao5
-tempre(F, D) :- fase(_, F), requisito(D, _).
+tempre(F, D) :- fase(D, F), once(requisito(D, _)).
 
 %questao6
 temprecomumsaopre(F, D1, D2) :- precomum(D1, D2, PR), saopre(F, PR).
 
 %questao7 - nao tem prerequisitos
-proposta(F, D) :- fase(_, F), nome(_, D). 
+proposta(F, D) :- fase(C, F), \+ requisito(C, _), nome(C, D).

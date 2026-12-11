@@ -32,3 +32,6 @@ challenge*
 kaggle/*
 revelo/
 /XDG_CACHE_HOME/
+
+# SWI-Prolog run output
+stderr.txt

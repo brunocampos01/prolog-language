@@ -3,8 +3,7 @@
 ###############################################################################
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
-* text=auto
-* text eol=lf
+* text=auto eol=lf
 
 # Documents
 *.doc  diff=astextplain
@@ -13,8 +12,8 @@
 *.DOCX diff=astextplain
 *.dot  diff=astextplain
 *.DOT  diff=astextplain
-*.pdf  diff=astextplain
-*.PDF  diff=astextplain
+*.pdf  binary diff=astextplain
+*.PDF  binary diff=astextplain
 *.rtf  diff=astextplain
 *.RTF  diff=astextplain
 
@@ -55,6 +54,7 @@
 *.tar           binary
 *.7z            binary
 *.ttf           binary
+*.svg           text
 
 ###############################################################################
 # Python
@@ -105,4 +105,4 @@
 *.rb   linguist-language=ruby
 *.java linguist-language=Java
 *.py   linguist-language=Python
-*.pl   linguist-language=Prolog
+*.pl   text eol=lf linguist-language=Prolog

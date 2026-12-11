@@ -1,7 +1,6 @@
 :- dynamic xy/3.
 :- dynamic xylast/2.
-:- dynamic angle/1.
+:- dynamic ang/1.
 
 xylast(500, 500).
-angle(90).
-
+ang(90).

@@ -1,7 +1,7 @@
 # Logical Paradigm (declarative)
 ![License](https://img.shields.io/badge/Code%20License-MIT-blue.svg)
 
-A programação lógica se basea em 3 princípios:
+A programação lógica se baseia em 3 princípios:
  * linguagem formal para representação de conhecimento
  * regras de inferência para manipulação de conhecimento
  * estratégia de busca para controle de inferências
@@ -14,7 +14,7 @@ uma linguagem lógica e faça consultas para extrair conclusões destas
 premissas</p>
 <p> - Motor de inferência: atualiza a base de conhecimento com
 premissas fornecidas pelo usuário e faz inferências para extrair
-informações implı́citas.</p>
+informações implícitas.</p>
 <p> - Base de conhecimento: armazena fatos e regras, fornecidas pelo usuário.</p>
  Ex)
 
@@ -32,14 +32,33 @@ informações implı́citas.</p>
 
 <img src="img/exemplo_sintaxe.png" />
 
-### Intallation
+### Installation
+Linux (Ubuntu/Debian):
 ```sh
 sudo apt-get install software-properties-common
-
 sudo apt-add-repository ppa:swi-prolog/stable
 sudo apt-get update
 sudo apt-get install swi-prolog
 ```
+
+Windows: `winget install SWI-Prolog.SWI-Prolog` &nbsp;|&nbsp; macOS: `brew install swi-prolog`
+
+### Usage
+```sh
+cd exercícios
+swipl exercicio_coloracao_mapas.pl
+?- coloracao(A, B, C, D, E).
+```
+
+LOGO turtle (`exercícios/image_classification`), run from that folder:
+```sh
+swipl testes.pl                                  # draws and saves to desenhos.pl
+swipl -q -f db2svg.pl -t halt > desenhos.svg     # converts desenhos.pl to SVG
+```
+
+### Structure
+- `aulas/`: slides, handout and SWI-Prolog manual
+- `exercícios/`: exercises (map coloring, binary numbers, curriculum graph, LOGO grammar)
 
 ---
 
@@ -59,7 +78,5 @@ sudo apt-get install swi-prolog
 	<a href="https://github.com/brunocampos01" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/github.png" width="30"></a>
 	<a href="https://medium.com/@brunocampos01" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/medium.png" width="30">
 	</a>
-    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png",  align="right" />
-    </a>
     <br/>
 </p>

@@ -1,13 +1,19 @@
-% colore um mapa usando no máximo quatro cores
-% cores disponı́veis (FATOS):
-cor(azul) .
-cor(verde) .
-cor(amarelo) .
-cor(vermelho) .
+% Colore um mapa usando no maximo quatro cores,
+% de modo que regioes adjacentes tenham cores distintas.
 
-% restriçoes para a soluçao(INFERENCIAS):
-coloraçao(A,B,C,D,E) :- cor(A), cor(B), cor(C), cor(D), cor(E),
-A\=B, A\=C, A\=D, B\=C, B\=E, C\=D, C\=E, D\=E.
+% cores disponiveis (FATOS):
+cor(azul).
+cor(verde).
+cor(amarelo).
+cor(vermelho).
 
-%TESTES
-? - coloraçao(A,B,C,D,E).
+% restricoes para a solucao (INFERENCIAS):
+coloracao(A, B, C, D, E) :-
+    cor(A), cor(B), cor(C), cor(D), cor(E),
+    A \= B, A \= C, A \= D,
+    B \= C, B \= E,
+    C \= D, C \= E,
+    D \= E.
+
+% TESTE:
+% ?- coloracao(A, B, C, D, E).
